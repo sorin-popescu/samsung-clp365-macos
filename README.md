@@ -4,7 +4,7 @@ A native Apple Silicon print driver for the Samsung CLP-365W color laser printer
 
 Samsung's own Mac software for this printer dates from 2015, and the printer doesn't appear to support AirPrint.
 
-**Tested on:** one CLP-365W, macOS 15.7, Apple Silicon. A4 color printing over USB works. Other CLP-360 series models may work but are untested. This is an unofficial project with no connection to Samsung or HP.
+**Tested on:** one CLP-365W, macOS 15.7, Apple Silicon. Printing over both USB and Wi-Fi works. Other CLP-360 series models may work but are untested. This is an unofficial project with no connection to Samsung or HP.
 
 ## Install the driver
 
