@@ -3,3 +3,4 @@ clpwifi
 *.o
 *.dSYM
 .DS_Store
+deps/

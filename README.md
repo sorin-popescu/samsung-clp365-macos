@@ -18,6 +18,8 @@ You need Apple's command line tools (`xcode-select --install`).
    sudo ./install.sh
    ```
 
+   The first `make` needs an internet connection. It downloads part of [foo2zjs](https://github.com/OpenPrinting/foo2zjs), pinned to one commit, and checks each file against `foo2zjs.sha256` before building.
+
 3. Print a test page. It should look like [preview.png](preview.png).
 
    ```sh
@@ -74,11 +76,15 @@ Connect the USB cable, run `./clpwifi join "YOUR_WIFI_NAME"` again, then turn th
 
 ## How it works
 
-macOS turns each page into an image. `rastertoclp365` splits that into cyan, magenta, yellow and black dots, and the bundled `foo2qpdl` code encodes them in QPDL, the printer's own language.
+macOS turns each page into an image. `rastertoclp365` splits that into cyan, magenta, yellow and black dots, and `foo2qpdl` encodes them in QPDL, the printer's own language.
+
+## Updating foo2zjs
+
+Change `FOO2ZJS_COMMIT` in the `Makefile` and update the checksums in `foo2zjs.sha256`. Then rebuild and print a test page before relying on it.
 
 ## Credits and license
 
-- `third_party/foo2zjs` holds unmodified files from [OpenPrinting/foo2zjs](https://github.com/OpenPrinting/foo2zjs): `foo2qpdl` by Rick Richardson and others, and JBIG-KIT by Markus Kuhn.
+- The driver is built with [OpenPrinting/foo2zjs](https://github.com/OpenPrinting/foo2zjs): `foo2qpdl` by Rick Richardson and others, and JBIG-KIT by Markus Kuhn. It isn't included here. `make` downloads the six files it needs.
 - The USB Wi-Fi message format was learned from [eguerrao/samsung-ml2165w-wifi-panel](https://github.com/eguerrao/samsung-ml2165w-wifi-panel) (MIT).
 
 Licensed under GPL-2.0-or-later. See [LICENSE](LICENSE).
